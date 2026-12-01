@@ -171,10 +171,10 @@ table{border-collapse:collapse;width:100%}
 
 /* catálogos */
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:960px;margin:0 auto}
-.cat{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:18px;background:var(--marfil);border:1px solid var(--linea);border-radius:var(--r);padding:12px;text-decoration:none;color:var(--cacao);transition:box-shadow .2s,border-color .2s}
+.cat{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:18px;background:var(--marfil);border:1px solid var(--linea);border-radius:var(--r);padding:12px;text-decoration:none;color:var(--cacao);transition:box-shadow .2s,border-color .2s}
 .cat:hover{box-shadow:var(--shadow);border-color:var(--nude)}
 .cat img{border-radius:10px;aspect-ratio:3/4;object-fit:cover}
-.cat strong{display:block;font:400 1.35rem/1.1 var(--serif);text-transform:uppercase;letter-spacing:.05em}
+.cat strong{display:block;font:400 clamp(1.05rem,1.5vw,1.25rem)/1.15 var(--serif);text-transform:uppercase;letter-spacing:.04em;overflow-wrap:break-word}
 .cat small{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;color:var(--malva);margin-top:6px}
 .cat small::after{content:" ↓"}
 
