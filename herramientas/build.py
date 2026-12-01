@@ -157,8 +157,7 @@ GALERIA = [
     ("w10_social", "social", "Maquillaje social para piel madura"),
     ("w11_social", "social", "Maquillaje social natural"),
     ("w22_social", "social", "Maquillaje social con ahumado gris y labios rosados"),
-    ("w23_social", "social", "Maquillaje social fresco con labios coral"),
-    ("w24_social", "social", "Maquillaje social natural con pestañas definidas"),
+    ("w24_social", "social", "Maquillaje soft natural y luminoso"),
     ("w17_artistico", "artistico", "Maquillaje artístico de catrina"),
     ("w19_artistico", "artistico", "Caracterización de calavera en blanco"),
     ("w16_artistico", "artistico", "Maquillaje de fantasía en verde y morado"),
@@ -458,7 +457,7 @@ page = f'''<!DOCTYPE html>
     <div class="cat-grid">
       <a class="cat" href="catalogos/novias-2026.pdf" download><img src="img/w5_novia.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Novias 2026</strong><small>PDF · 10 páginas</small></span></a>
       <a class="cat" href="catalogos/quinceaneras-2026.pdf" download><img src="img/w12_quinceanera.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Quinceañeras 2026</strong><small>PDF · 10 páginas</small></span></a>
-      <a class="cat" href="catalogos/social-2026.pdf" download><img src="img/w9_social.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Maquillaje social 2026</strong><small>PDF · 7 páginas</small></span></a>
+      <a class="cat" href="catalogos/social-2026.pdf" download><img src="img/w9_social.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Maquillaje social 2026</strong><small>PDF · 6 páginas</small></span></a>
     </div>
   </div>
 </section>
