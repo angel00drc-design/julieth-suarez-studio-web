@@ -325,3 +325,51 @@ table{border-collapse:collapse;width:100%}
   .btn{letter-spacing:.12em}
   .trust{letter-spacing:.1em}
 }
+
+/* testimonios */
+.testimonials{padding:clamp(60px,8vw,110px) 0;background:var(--cacao);color:var(--marfil)}
+.testimonials h2,.testimonials .sec-head p{color:var(--marfil)}
+.testimonials .eyebrow{color:var(--rosa)}
+.t-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.t-grid>.t-card{flex:0 1 calc((100% - 44px)/3)}
+.t-card{position:relative;margin:0;background:rgba(251,245,241,.06);border:1px solid rgba(214,174,159,.35);border-radius:var(--r);padding:34px 28px 26px;display:flex;flex-direction:column}
+.t-card::before{content:"\201C";position:absolute;top:-6px;left:22px;font:400 5rem/1 var(--serif);color:var(--champana)}
+.t-stars{display:flex;gap:4px;margin:0 0 14px}
+.t-stars svg{width:16px;height:16px;fill:var(--champana)}
+.t-card blockquote{margin:0 0 20px;flex:1}
+.t-card blockquote p{margin:0;font:italic 400 1.3rem/1.45 var(--serif)}
+.t-card figcaption{border-top:1px solid rgba(214,174,159,.35);padding-top:14px}
+.t-card figcaption strong{display:block;font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:.84rem}
+.t-card figcaption span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--nude)}
+.t-card.is-sample{border-style:dashed}
+.t-card.is-sample blockquote p{opacity:.75}
+.t-tag{position:absolute;top:-11px;right:18px;background:var(--champana);color:var(--cacao);font:500 .62rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:.45em .9em;border-radius:999px;white-space:nowrap}
+.t-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:38px}
+.btn-light{background:var(--marfil);color:var(--cacao);border-color:var(--marfil)}
+.btn-light:hover{background:var(--rosa);border-color:var(--rosa);color:var(--cacao)}
+.btn-ghost-light{background:transparent;color:var(--marfil);border-color:var(--rosa)}
+.btn-ghost-light:hover{background:var(--rosa);color:var(--cacao);border-color:var(--rosa)}
+
+/* reseña */
+.review-dlg{border:0;padding:0;background:transparent;width:min(560px,94vw);max-height:94vh;overflow:auto}
+.review-dlg::backdrop{background:rgba(75,52,48,.8)}
+.review-dlg .lb-close{z-index:2}
+.review-form{box-shadow:none}
+.review-body{display:grid;gap:14px}
+.review-title{font-size:clamp(1.6rem,4vw,2.1rem);margin:0}
+.review-body .eyebrow{margin:0}
+.rating{border:0;padding:0;margin:0}
+.rating legend{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;font-weight:400;margin-bottom:6px;padding:0}
+.stars-input{justify-self:start;display:inline-flex;flex-direction:row-reverse;gap:4px}
+.stars-input input{position:absolute;opacity:0;width:1px;height:1px}
+.stars-input label{cursor:pointer;padding:2px}
+.stars-input svg{width:30px;height:30px;fill:var(--linea);transition:fill .15s}
+.stars-input input:checked~label svg,.stars-input label:hover svg,.stars-input label:hover~label svg{fill:var(--champana)}
+.stars-input input:focus-visible+label{outline:2px solid var(--malva);border-radius:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;line-height:1.5;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--malva);width:18px;height:18px;flex:none}
+.review-ok{text-align:center;padding:20px 0}
+@media (max-width:900px){
+  .t-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(78%,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 8px;margin-top:-14px}
+  .t-card{scroll-snap-align:start}
+}

@@ -126,3 +126,42 @@
     document.body.appendChild(link); link.click(); link.remove();
   });
 })();
+
+// Testimonios: formulario de reseña (Netlify Forms, moderado por Julieth)
+(function () {
+  "use strict";
+  var dlg = document.getElementById("review-dlg");
+  var form = document.getElementById("review-form");
+  if (!dlg || !form || typeof dlg.showModal !== "function") return;
+  var body = form.querySelector(".review-body");
+  var ok = document.getElementById("review-ok");
+  var err = document.getElementById("review-error");
+  document.querySelectorAll("[data-open-review]").forEach(function (b) {
+    b.addEventListener("click", function () { dlg.showModal(); form.nombre.focus(); });
+  });
+  dlg.querySelectorAll("[data-close-review]").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!form.nombre.value.trim() || !form.comentario.value.trim() || !form.autorizo.checked) {
+      err.textContent = "Escribe tu nombre y tu comentario, y marca la autorización para enviarlo.";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    var btn = form.querySelector("[type=submit]");
+    btn.disabled = true;
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      body.hidden = true; ok.hidden = false; form.reset();
+    }).catch(function () {
+      err.textContent = "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp al 310 812 8227.";
+      err.hidden = false;
+    }).then(function () { btn.disabled = false; });
+  });
+  dlg.addEventListener("close", function () { body.hidden = false; ok.hidden = true; });
+})();
