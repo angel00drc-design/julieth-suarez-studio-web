@@ -160,6 +160,7 @@ GALERIA = [
     ("w11_social", "social", "Maquillaje social natural"),
     ("w22_social", "social", "Maquillaje social con ahumado gris y labios rosados"),
     ("w24_social", "social", "Maquillaje soft natural y luminoso"),
+    ("w28_social", "social", "Maquillaje social con pedrería en el lagrimal y labio nude brillante"),
     ("w17_artistico", "artistico", "Maquillaje artístico de catrina"),
     ("w19_artistico", "artistico", "Caracterización de calavera en blanco"),
     ("w16_artistico", "artistico", "Maquillaje de fantasía en verde y morado"),
