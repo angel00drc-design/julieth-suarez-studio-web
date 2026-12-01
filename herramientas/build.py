@@ -169,6 +169,23 @@ GALERIA = [
     ("w25_artistico", "artistico", "Caracterización con prótesis de criatura en rojo"),
 ]
 
+# Testimonios de clientas.
+# Solo comentarios REALES y con permiso de la clienta para publicarlos.
+# Llegan por el formulario "Deja tu reseña" (Netlify > Forms > resenas), por
+# WhatsApp o por Google. Copia aquí los que quieras mostrar:
+#   ("Nombre", "ocasión", "Mes Año", estrellas 1 a 5, "Comentario", False)
+# El último valor en True marca un ejemplo provisional: se ve con una etiqueta
+# "Ejemplo" y el build avisa. Bórralos antes de publicar en vivo.
+TESTIMONIOS = [
+    ("Nombre de la clienta", "Novia", "Mes 2026", 5, "Aquí va el comentario real de una novia: cómo se sintió, cuánto le duró el maquillaje y qué le dijeron sus invitados.", True),
+    ("Nombre de la clienta", "Quinceañera", "Mes 2026", 5, "Aquí va el comentario real de una quinceañera o de su mamá sobre la prueba, el día de la fiesta y las fotos.", True),
+    ("Nombre de la clienta", "Social", "Mes 2026", 5, "Aquí va el comentario real de una clienta de maquillaje social: grado, fiesta o sesión de fotos.", True),
+]
+
+# Enlace para que dejen reseña en Google Maps (Perfil de Empresa > "Pedir reseñas").
+# Vacío = no se muestra el botón. Pégalo cuando el perfil esté verificado.
+GOOGLE_RESENAS = ""
+
 FAQ = [
     ("¿Cómo reservo mi fecha?",
      "Escríbeme por WhatsApp con la fecha, la hora y el lugar donde te vas a arreglar. Te confirmo disponibilidad y te envío la cotización con todos los valores. Tu fecha queda reservada cuando pagas el anticipo y recibes la confirmación por escrito."),
@@ -281,6 +298,53 @@ def gallery():
 
 def faq():
     return "".join(f"<details class='faq'><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+
+STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8Z"/></svg>'
+
+def testimonios():
+    cards = ""
+    for nombre, ocasion, fecha, estrellas, texto, ejemplo in TESTIMONIOS:
+        tag = '<span class="t-tag">Ejemplo provisional</span>' if ejemplo else ""
+        stars = f'<p class="t-stars" aria-label="{estrellas} de 5 estrellas">' + STAR * estrellas + "</p>"
+        cards += (f'<figure class="t-card{" is-sample" if ejemplo else ""}">{tag}{stars}'
+                  f'<blockquote><p>{e(texto)}</p></blockquote>'
+                  f'<figcaption><strong>{e(nombre)}</strong><span>{e(ocasion)} · {e(fecha)}</span></figcaption></figure>')
+    google = (f'<a class="btn btn-ghost-light" href="{e(GOOGLE_RESENAS)}" target="_blank" rel="noopener">Reseñar en Google</a>'
+              if GOOGLE_RESENAS else "")
+    return f'<div class="t-grid">{cards}</div><div class="t-actions"><button type="button" class="btn btn-light" data-open-review>Deja tu reseña</button>{google}</div>'
+
+def review_dialog():
+    ocasiones = "".join(f"<option>{o}</option>" for o in ["Novia", "Quinceañera", "Social", "Editorial o artístico"])
+    rating = "".join(
+        f'<input type="radio" id="r-{n}" name="estrellas" value="{n}"{" checked" if n == 5 else ""}><label for="r-{n}" title="{n} de 5">{STAR}<span class="sr-only">{n} de 5</span></label>'
+        for n in range(5, 0, -1))
+    return f'''<dialog class="review-dlg" id="review-dlg" aria-labelledby="review-title">
+  <button type="button" class="lb-close" data-close-review aria-label="Cerrar">×</button>
+  <form class="book-form review-form" id="review-form" name="resenas" method="POST" action="/gracias-resena" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="resenas">
+    <p class="sr-only"><label>No llenes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="review-body">
+      <p class="eyebrow">Tu opinión</p>
+      <h2 id="review-title" class="review-title">Cuéntanos cómo te fue</h2>
+      <p class="fine">Julieth lee cada comentario antes de publicarlo en la página.</p>
+      <div class="field"><label for="r-nombre">Tu nombre <small>(como quieres que aparezca)</small></label><input id="r-nombre" name="nombre" autocomplete="given-name" maxlength="60" required></div>
+      <div class="field-row">
+        <div class="field"><label for="r-ocasion">Servicio</label><select id="r-ocasion" name="ocasion">{ocasiones}</select></div>
+        <div class="field"><label for="r-fecha">¿Cuándo fue? <small>(opcional)</small></label><input id="r-fecha" name="fecha" type="month"></div>
+      </div>
+      <fieldset class="field rating"><legend>Calificación</legend><div class="stars-input">{rating}</div></fieldset>
+      <div class="field"><label for="r-texto">Tu comentario</label><textarea id="r-texto" name="comentario" rows="4" maxlength="600" required placeholder="¿Cómo te sentiste? ¿Cuánto te duró el maquillaje? ¿Qué te dijeron tus invitados?"></textarea></div>
+      <label class="check"><input type="checkbox" name="autorizo" value="si" required> <span>Autorizo publicar mi comentario y mi nombre en la página y redes de Julieth Suárez Studio. Si el servicio fue para una menor de edad, lo envía su mamá, papá o acudiente.</span></label>
+      <p class="form-error" id="review-error" role="alert" hidden>Escribe tu nombre y tu comentario, y marca la autorización para enviarlo.</p>
+      <button class="btn btn-block" type="submit">Enviar mi reseña</button>
+    </div>
+    <div class="review-ok" id="review-ok" hidden>
+      <p class="script script-sm">¡Gracias!</p>
+      <p>Recibimos tu reseña. Julieth la leerá muy pronto.</p>
+      <button type="button" class="btn btn-ghost" data-close-review>Cerrar</button>
+    </div>
+  </form>
+</dialog>'''
 
 def logo_inline(path, cls, label):
     svg = open(path, encoding="utf-8").read()
@@ -455,6 +519,13 @@ page = f'''<!DOCTYPE html>
   </div>
 </section>
 
+<section class="testimonials" id="testimonios">
+  <div class="wrap">
+    <header class="sec-head"><p class="eyebrow">Testimonios</p><h2>Lo que dicen mis clientas</h2><p>Comentarios de novias, quinceañeras y clientas que se maquillaron con Julieth.</p></header>
+    {testimonios()}
+  </div>
+</section>
+
 <section class="catalogs alt" id="catalogos">
   <div class="wrap">
     <header class="sec-head"><p class="eyebrow">Catálogos 2026</p><h2>Llévate el catálogo completo</h2><p>Descárgalo en PDF para revisarlo con calma o compartirlo con tu familia.</p></header>
@@ -551,7 +622,7 @@ page = f'''<!DOCTYPE html>
     <div class="footer-brand">{LOGO_LIGHT}<p class="script">Tu belleza, mi propósito.</p></div>
     <nav class="footer-nav" aria-label="Pie de página">
       <a href="#novias">Novias</a><a href="#quinceaneras">Quinceañeras</a><a href="#social">Social</a>
-      <a href="#galeria">Galería</a><a href="#politicas">Condiciones</a><a href="#preguntas">Preguntas frecuentes</a>
+      <a href="#galeria">Galería</a><a href="#testimonios">Testimonios</a><a href="#politicas">Condiciones</a><a href="#preguntas">Preguntas frecuentes</a>
     </nav>
     <div class="footer-contact">
       <a href="{wa_general}" target="_blank" rel="noopener">WhatsApp 310 812 8227</a>
@@ -561,7 +632,7 @@ page = f'''<!DOCTYPE html>
   </div>
   <div class="wrap">
     <details class="datos" id="datos"><summary>Política de tratamiento de datos personales</summary>
-      <p>Julieth Suárez Studio trata los datos que nos entregas (nombre, teléfono, fecha y lugar del evento, y la información de piel que decidas compartir) solo para responder tu solicitud, cotizar, agendar y prestar el servicio, conforme a la Ley 1581 de 2012 y sus decretos reglamentarios. La información sobre salud y alergias es opcional y se trata como dato sensible. Las fotos solo se publican con tu autorización escrita, que puedes retirar cuando quieras. Puedes conocer, actualizar, rectificar o pedir que eliminemos tus datos escribiendo al WhatsApp 310 812 8227. En el caso de menores de edad, los datos los entrega y autoriza su acudiente.</p>
+      <p>Julieth Suárez Studio trata los datos que nos entregas (nombre, teléfono, fecha y lugar del evento, y la información de piel que decidas compartir) solo para responder tu solicitud, cotizar, agendar y prestar el servicio, conforme a la Ley 1581 de 2012 y sus decretos reglamentarios. La información sobre salud y alergias es opcional y se trata como dato sensible. Si nos dejas una reseña, solo publicamos tu nombre y tu comentario si lo autorizas en el formulario, y los retiramos cuando nos lo pidas. Las fotos solo se publican con tu autorización escrita, que puedes retirar cuando quieras. Puedes conocer, actualizar, rectificar o pedir que eliminemos tus datos escribiendo al WhatsApp 310 812 8227. En el caso de menores de edad, los datos los entrega y autoriza su acudiente.</p>
     </details>
     <p class="copy">© 2026 Julieth Suárez Studio · Maquillaje profesional en Bucaramanga</p>
   </div>
@@ -570,6 +641,8 @@ page = f'''<!DOCTYPE html>
 <a class="wa-float" href="{wa_general}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
+
+{review_dialog()}
 
 <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
   <button type="button" class="lb-close" aria-label="Cerrar">×</button>
@@ -582,4 +655,6 @@ page = f'''<!DOCTYPE html>
 </html>
 '''
 open(OUT, "w", encoding="utf-8").write(page)
+if any(t[5] for t in TESTIMONIOS):
+    print("AVISO: hay testimonios de EJEMPLO en la página. Reemplázalos por comentarios reales antes de publicar en vivo.")
 print("ok", len(page))

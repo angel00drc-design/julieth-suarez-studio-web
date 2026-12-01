@@ -21,3 +21,10 @@ python3 herramientas/build.py index.html
 ## Publicar en Netlify
 
 En Netlify: *Add new site → Import an existing project → GitHub* y elige este repositorio. No necesita comando de compilación; la carpeta de publicación es la raíz (ya está en `netlify.toml`).
+
+## Testimonios de clientas
+
+- La sección **Testimonios** muestra los comentarios de la lista `TESTIMONIOS` en `herramientas/build.py`. Solo van comentarios reales y con permiso de la clienta. Los que tienen `True` al final se ven como *Ejemplo provisional* y el build avisa; bórralos antes de publicar.
+- El botón **Deja tu reseña** abre un formulario de Netlify Forms (`resenas`). Nada se publica solo: las reseñas llegan a Netlify → *Forms* → `resenas` (y por correo si activas las notificaciones). Julieth elige cuáles copiar a `TESTIMONIOS`.
+- Para que Netlify reciba el formulario, en el panel: *Project configuration → Forms → Enable form detection* (una sola vez) y vuelve a desplegar.
+- `GOOGLE_RESENAS`: pega el enlace "Pedir reseñas" del Perfil de Empresa de Google cuando esté verificado y aparece el botón **Reseñar en Google**.
