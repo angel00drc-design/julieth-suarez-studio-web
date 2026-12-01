@@ -148,18 +148,22 @@ GALERIA = [
     ("w1_novia", "novias", "Novia con tiara de cristales y maquillaje luminoso"),
     ("w3_novia", "novias", "Novia con diadema de perlas y ojos delineados"),
     ("w5_novia", "novias", "Maquillaje de novia con labios rojos"),
-        ("w12_quinceanera", "quince", "Quinceañera con corona dorada y ojos ahumados suaves"),
+    ("w12_quinceanera", "quince", "Quinceañera con corona dorada y ojos ahumados suaves"),
     ("w15_quinceanera", "quince", "Quinceañera con tiara y labios nude"),
     ("w0_quinceanera", "quince", "Look juvenil con delineado y ondas"),
-        ("video_glam_social", "social", "Maquillaje glam social con delineado"),
+    ("video_glam_social", "social", "Maquillaje glam social con delineado"),
     ("w9_social", "social", "Maquillaje social con sombras cobre"),
     ("w7_social", "social", "Maquillaje social para mamá con labios rojos"),
     ("w10_social", "social", "Maquillaje social para piel madura"),
     ("w11_social", "social", "Maquillaje social natural"),
+    ("w22_social", "social", "Maquillaje social con ahumado gris y labios rosados"),
+    ("w23_social", "social", "Maquillaje social fresco con labios coral"),
+    ("w24_social", "social", "Maquillaje social natural con pestañas definidas"),
     ("w17_artistico", "artistico", "Maquillaje artístico de catrina"),
     ("w19_artistico", "artistico", "Caracterización de calavera en blanco"),
     ("w16_artistico", "artistico", "Maquillaje de fantasía en verde y morado"),
     ("w21_artistico", "artistico", "Maquillaje de fantasía con pedrería"),
+    ("w25_artistico", "artistico", "Caracterización con prótesis de criatura en rojo"),
 ]
 
 FAQ = [
@@ -454,7 +458,7 @@ page = f'''<!DOCTYPE html>
     <div class="cat-grid">
       <a class="cat" href="catalogos/novias-2026.pdf" download><img src="img/w5_novia.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Novias 2026</strong><small>PDF · 10 páginas</small></span></a>
       <a class="cat" href="catalogos/quinceaneras-2026.pdf" download><img src="img/w12_quinceanera.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Quinceañeras 2026</strong><small>PDF · 10 páginas</small></span></a>
-      <a class="cat" href="catalogos/social-2026.pdf" download><img src="img/w9_social.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Maquillaje social 2026</strong><small>PDF · 6 páginas</small></span></a>
+      <a class="cat" href="catalogos/social-2026.pdf" download><img src="img/w9_social.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Maquillaje social 2026</strong><small>PDF · 7 páginas</small></span></a>
     </div>
   </div>
 </section>
