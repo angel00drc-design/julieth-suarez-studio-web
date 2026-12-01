@@ -153,6 +153,7 @@ GALERIA = [
     ("w0_quinceanera", "quince", "Look juvenil con delineado y ondas"),
     ("w26_quinceanera", "quince", "Quinceañera con recogido de ondas y tonos rosados"),
     ("w27_quinceanera", "quince", "Quinceañera con corona y vestido rojo"),
+    ("w29_quinceanera", "quince", "Quinceañera con maquillaje natural y ondas suaves"),
     ("video_glam_social", "social", "Maquillaje glam social con delineado"),
     ("w9_social", "social", "Maquillaje social con sombras cobre"),
     ("w7_social", "social", "Maquillaje social para mamá con labios rojos"),
