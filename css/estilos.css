@@ -330,7 +330,8 @@ table{border-collapse:collapse;width:100%}
 .testimonials{padding:clamp(60px,8vw,110px) 0;background:var(--cacao);color:var(--marfil)}
 .testimonials h2,.testimonials .sec-head p{color:var(--marfil)}
 .testimonials .eyebrow{color:var(--rosa)}
-.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.t-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.t-grid>.t-card{flex:0 1 calc((100% - 44px)/3)}
 .t-card{position:relative;margin:0;background:rgba(251,245,241,.06);border:1px solid rgba(214,174,159,.35);border-radius:var(--r);padding:34px 28px 26px;display:flex;flex-direction:column}
 .t-card::before{content:"\201C";position:absolute;top:-6px;left:22px;font:400 5rem/1 var(--serif);color:var(--champana)}
 .t-stars{display:flex;gap:4px;margin:0 0 14px}
@@ -369,6 +370,6 @@ table{border-collapse:collapse;width:100%}
 .check input{margin-top:4px;accent-color:var(--malva);width:18px;height:18px;flex:none}
 .review-ok{text-align:center;padding:20px 0}
 @media (max-width:900px){
-  .t-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(78%,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 8px;margin-top:-14px}
+  .t-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(78%,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 8px;margin-top:-14px}
   .t-card{scroll-snap-align:start}
 }

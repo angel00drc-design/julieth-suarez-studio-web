@@ -177,9 +177,11 @@ GALERIA = [
 # El último valor en True marca un ejemplo provisional: se ve con una etiqueta
 # "Ejemplo" y el build avisa. Bórralos antes de publicar en vivo.
 TESTIMONIOS = [
-    ("Nombre de la clienta", "Novia", "Mes 2026", 5, "Aquí va el comentario real de una novia: cómo se sintió, cuánto le duró el maquillaje y qué le dijeron sus invitados.", True),
-    ("Nombre de la clienta", "Quinceañera", "Mes 2026", 5, "Aquí va el comentario real de una quinceañera o de su mamá sobre la prueba, el día de la fiesta y las fotos.", True),
-    ("Nombre de la clienta", "Social", "Mes 2026", 5, "Aquí va el comentario real de una clienta de maquillaje social: grado, fiesta o sesión de fotos.", True),
+    ("Susana", "Novia", "Septiembre 2026", 5, "Me maquilló a las 6 de la mañana y a medianoche seguía igual, hasta después de llorar en la ceremonia. En las fotos la piel se ve natural, nada de efecto máscara.", True),
+    ("María Fernanda", "Quinceañera", "Octubre 2026", 5, "En la prueba Julieth escuchó todo lo que yo quería y lo ajustó a mi cara. El día de mis quince me sentí una princesa, y la corona no se movió en toda la noche.", True),
+    ("Nora", "Mamá de quinceañera", "Octubre 2026", 5, "Me arreglé el mismo día que mi hija y quedé elegante sin verme cargada. Llegaron puntuales a la casa y todo estuvo listo con tiempo de sobra.", True),
+    ("Laura", "Grado", "Noviembre 2026", 5, "Quería algo glam pero que se viera como yo, y lo logró. Duró intacto con el calor de la ceremonia y toda la fiesta.", True),
+    ("Yaneth", "Social", "Agosto 2026", 5, "Tengo la piel madura y siempre me preocupa que el maquillaje se cuartee. Julieth usó poco producto, me iluminó la cara y me veía fresca todo el evento.", True),
 ]
 
 # Enlace para que dejen reseña en Google Maps (Perfil de Empresa > "Pedir reseñas").
