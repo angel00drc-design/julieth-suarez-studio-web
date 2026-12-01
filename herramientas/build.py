@@ -151,6 +151,8 @@ GALERIA = [
     ("w12_quinceanera", "quince", "Quinceañera con corona dorada y ojos ahumados suaves"),
     ("w15_quinceanera", "quince", "Quinceañera con tiara y labios nude"),
     ("w0_quinceanera", "quince", "Look juvenil con delineado y ondas"),
+    ("w26_quinceanera", "quince", "Quinceañera con recogido de ondas y tonos rosados"),
+    ("w27_quinceanera", "quince", "Quinceañera con corona y vestido rojo"),
     ("video_glam_social", "social", "Maquillaje glam social con delineado"),
     ("w9_social", "social", "Maquillaje social con sombras cobre"),
     ("w7_social", "social", "Maquillaje social para mamá con labios rojos"),
@@ -455,7 +457,7 @@ page = f'''<!DOCTYPE html>
   <div class="wrap">
     <header class="sec-head"><p class="eyebrow">Catálogos 2026</p><h2>Llévate el catálogo completo</h2><p>Descárgalo en PDF para revisarlo con calma o compartirlo con tu familia.</p></header>
     <div class="cat-grid">
-      <a class="cat" href="catalogos/novias-2026.pdf" download><img src="img/w5_novia.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Novias 2026</strong><small>PDF · 10 páginas</small></span></a>
+      <a class="cat" href="catalogos/novias-2026.pdf" download><img src="img/w1_novia.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Novias 2026</strong><small>PDF · 10 páginas</small></span></a>
       <a class="cat" href="catalogos/quinceaneras-2026.pdf" download><img src="img/w12_quinceanera.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Quinceañeras 2026</strong><small>PDF · 10 páginas</small></span></a>
       <a class="cat" href="catalogos/social-2026.pdf" download><img src="img/w9_social.jpg" alt="" loading="lazy" width="300" height="400"><span><strong>Maquillaje social 2026</strong><small>PDF · 6 páginas</small></span></a>
     </div>
